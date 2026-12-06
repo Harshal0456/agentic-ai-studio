@@ -17,7 +17,7 @@ export const Route = createFileRoute("/why-choose-zetus-ai")({
       {
         name: "description",
         content:
-          "Every client gets their own private server — nobody can reach it from the internet, it monitors and repairs itself, and it is live within 24 hours.",
+          "Every client gets their own private server — nobody can reach it from the internet, it monitors and repairs itself, and it is live within 48 hours.",
       },
       { property: "og:title", content: "Why Choose Zetus AI" },
       {
@@ -60,9 +60,9 @@ const features = [
   {
     icon: Rocket,
     tag: "Deployment",
-    title: "Your system is live within 24 hours",
+    title: "Your system is live within 48 hours",
     items: [
-      "Client server ready in 24hrs",
+      "Client server ready in 48hrs",
       "Fully automated — zero human touch",
       "Intelligent fleet management across all clients",
       "Smart deployment management",
@@ -121,7 +121,7 @@ const comparisons = [
   },
   {
     title: "vs In-House Automation",
-    body: "Building in-house takes months and a dedicated technical team. We have your server live within 24 hours and your first automation tested and delivered within 15 business days.",
+    body: "Building in-house takes months and a dedicated technical team. We have your server live within 48 hours and your first automation tested and delivered within 3 weeks.",
   },
 ];
 

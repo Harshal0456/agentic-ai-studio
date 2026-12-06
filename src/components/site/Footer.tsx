@@ -1,43 +1,9 @@
 import { Link } from "@tanstack/react-router";
-
 export function Footer() {
-  return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-6xl px-5 py-14">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div>
-            <div className="text-base font-semibold text-foreground">
-              ZETUS AI
-            </div>
-            <p className="mt-3 max-w-xs text-sm text-subtle">
-              Your business. Automated by agents.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 text-sm">
-            <Link to="/" className="text-subtle hover:text-foreground">Home</Link>
-            <Link to="/about" className="text-subtle hover:text-foreground">About us</Link>
-            
-            <Link to="/contact" className="text-subtle hover:text-foreground">Contact</Link>
-          </div>
-          <div className="text-sm">
-            <a href="mailto:hello@zetusai.com" className="text-subtle hover:text-foreground">
-              hello@zetusai.com
-            </a>
-          </div>
-        </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-subtle md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2">
-            <Link to="/privacy-policy" className="hover:text-foreground">Privacy Policy</Link>
-            <span>|</span>
-            <Link to="/terms-of-service" className="hover:text-foreground">Terms of Service</Link>
-          </div>
-          <p>Copyright © 2026 Zetus AI.</p>
-          <p className="md:text-right">
-            Zetus AI® is a protected trademark. All other trademarks are the
-            property of their respective owners.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
+  return <footer className="site-footer"><div className="site-wrap"><div className="top">
+    <div><div className="site-logo">ZETUS <span>AI</span></div><p className="tagline">Your business. Automated by agents.</p></div>
+    <div className="col"><h4>Company</h4><Link to="/about">About us</Link><Link to="/why-choose-zetus-ai">Why Zetus</Link><Link to="/contact">Contact</Link></div>
+    <div className="col"><h4>Legal</h4><Link to="/privacy-policy">Privacy policy</Link><Link to="/terms-of-service">Terms of service</Link></div>
+    <div className="col"><h4>Get in touch</h4><a href="mailto:hello@zetusai.com">hello@zetusai.com</a><Link to="/contact">Book a discovery call</Link></div>
+  </div><div className="bottom"><span>© 2026 Zetus AI. All rights reserved.</span><span>Zetus AI™. All other trademarks belong to their respective owners.</span></div></div></footer>;
 }

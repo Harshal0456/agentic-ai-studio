@@ -1,88 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-const links = [
-  { to: "/about", label: "About us" },
-  { to: "/why-choose-zetus-ai", label: "Why Zetus" },
-  { to: "/contact", label: "Contact" },
-] as const;
-
+function NavigationLinks({ close }: { close?: () => void }) {
+  return <><Link to="/" hash="how" onClick={close}>How it works</Link><Link to="/" hash="automate" onClick={close}>What we automate</Link><Link to="/why-choose-zetus-ai" onClick={close}>Why Zetus</Link><Link to="/about" onClick={close}>About us</Link></>;
+}
 export function Nav() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all ${
-        scrolled
-          ? "backdrop-blur-md bg-background/75 border-b border-border"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        <Link to="/" className="text-base font-semibold tracking-[0.2em] text-foreground">
-          ZETUS AI
-        </Link>
-
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="text-sm text-subtle transition-colors hover:text-foreground"
-              activeProps={{ className: "text-sm text-foreground" }}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <Link
-            to="/contact"
-            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-          >
-            Book a Call
-          </Link>
-        </div>
-
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </nav>
-
-      {open && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-3">
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className="rounded px-2 py-3 text-sm text-subtle hover:bg-card hover:text-foreground"
-              >
-                {l.label}
-              </Link>
-            ))}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-2 rounded-md bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
-            >
-              Book a Call
-            </Link>
-          </div>
-        </div>
-      )}
-    </header>
-  );
+  const [open,setOpen] = useState(false);
+  return <header className="site-header"><div className="site-wrap">
+    <Link to="/" className="site-logo" aria-label="Zetus AI home">ZETUS <span>AI</span></Link>
+    <nav className="site-links" aria-label="Main navigation"><NavigationLinks/></nav>
+    <div className="flex items-center gap-2"><Button asChild className="site-btn site-btn-primary site-btn-sm"><Link to="/contact">Book a call →</Link></Button><Button variant="ghost" size="icon" className="site-menu-toggle" onClick={() => setOpen(v => !v)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open ? <X size={22}/> : <Menu size={22}/>}</Button></div>
+  </div>{open && <nav id="mobile-navigation" className="site-mobile-menu min-[901px]:hidden" aria-label="Mobile navigation"><NavigationLinks close={() => setOpen(false)}/></nav>}</header>;
 }

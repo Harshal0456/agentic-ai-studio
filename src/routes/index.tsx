@@ -1,9 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { DELIVERY } from "@/lib/delivery";
 import { Layout } from "@/components/site/Layout";
-import { AuroraGraphic } from "@/components/site/AuroraGraphic";
-import { ArrowRight, ShieldCheck, Lock, RefreshCw, Zap } from "lucide-react";
-
-const trustedFor = ["Privacy", "Security", "Compliance"];
+import { Button } from "@/components/ui/button";
+import { ShieldCheck, Lock, RefreshCw, Zap, Plus } from "lucide-react";
+import { ToolsFlow } from "@/components/site/home/ToolsFlow";
+import { FreightBillExample } from "@/components/site/home/FreightBillExample";
+import { GstMatchExample } from "@/components/site/home/GstMatchExample";
+import { MorningReportExample } from "@/components/site/home/MorningReportExample";
+import { LeadFollowUpExample } from "@/components/site/home/LeadFollowUpExample";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,244 +31,76 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const problems = [
-  "Reports compiled manually every morning",
-  "Problems discovered after they become crises",
-  "Decisions made on yesterday's data",
-  "Follow-ups missed — leads going cold",
-  "Manual work stopping you from scaling",
+function Eyebrow({ index, children }: { index?: string; children: React.ReactNode }) {
+  return <div className="eyebrow">{index && <span className="idx">{index}</span>}<span className="bar"/>{children}</div>;
+}
+function SectionHead({ index, label, title, children }: { index: string; label: string; title: string; children: React.ReactNode }) {
+  return <div className="sec-head"><div><Eyebrow index={index}>{label}</Eyebrow><h2>{title}</h2></div><p className="lede">{children}</p></div>;
+}
+function CallButton() { return <Button asChild className="site-btn site-btn-primary"><Link to="/contact">Book a free discovery call →</Link></Button>; }
+const capabilities = [
+  { title: "Document reading & data entry", chips: ["Invoices","Receipts","Vouchers"], body: "Photos, PDFs and scans are read, checked against your records and entered into Tally, Zoho Books or your spreadsheets. Anything that doesn't match is flagged for a person. Nobody retypes it." },
+  { title: "WhatsApp workflows", chips: ["Orders","Updates","Approvals"], body: "Your customers and team already live on WhatsApp. Agents take orders, send status updates and collect approvals there, with no new app to learn." },
+  { title: "Reports & alerts", chips: ["Daily MIS","Exceptions","Dashboards"], body: "The morning report is ready before you are, and you hear about problems while they're still small, not after they've become a crisis." },
+  { title: "GST & finance reconciliation", chips: ["GSTR-2B","Purchase register","Books"], body: "GST purchase records are matched line by line against your books in Tally or Zoho Books. Only the mismatches reach your accountant's desk." },
+  { title: "Lead follow-ups", chips: ["Enquiries","Reminders","CRM"], body: "Every enquiry from email, WhatsApp or your website gets a reply and a follow-up on time, so leads stop going cold while your team is busy." },
+  { title: "Custom apps & internal tools", chips: ["Order apps","QR & barcodes","Portals"], body: "When an off-the-shelf tool doesn't fit how you work, we build one that does, connected to the agents behind it." },
 ];
-
-const cards = [
-  {
-    icon: ShieldCheck,
-    title: "Always Reliable",
-    body:
-      "Every output is checked against your own records before it reaches you.",
-  },
-  {
-    icon: Lock,
-    title: "Your Data — Your Control",
-    body:
-      "Agents run on your own private server. Your data stays where you are, and is deleted after it has been processed.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Self-Healing",
-    body:
-      "Agents detect and fix issues automatically — before you even notice something went wrong.",
-  },
-  {
-    icon: Zap,
-    title: "Zero Disruption",
-    body:
-      "Works around your existing operations. No migration. No retraining. No downtime.",
-  },
+const steps = [
+  { title: "Understand", when: "Free discovery call", body: "We map your operations and find the manual work that's costing you the most time.", items: ["Process map","Clear scope & quote"] },
+  { title: "Set up", when: `Within ${DELIVERY.serverReadyHours} hours`, body: "A private server for your business, secured and monitored from day one.", items: ["Dedicated server","No open ports"] },
+  { title: "Go live", when: `Within ${DELIVERY.firstAutomationWeeks} weeks`, body: "Agents built around your process and tested on your own data before they take over.", items: ["Live automations","Connected to your tools"] },
+  { title: "Evolve", when: "Ongoing", body: "We keep your agents running and adjust them as your business changes.", items: ["Daily encrypted backups","Weekly security report"] },
 ];
-
+const reasons = [
+  { icon: ShieldCheck, title: "Always reliable", body: "Every output is checked against your own records before it reaches you." },
+  { icon: Lock, title: "Your data, your control", body: "Agents run on a private server dedicated to your business. Your data is yours, and it's deleted once it has been processed." },
+  { icon: RefreshCw, title: "Self-healing", body: "Agents detect and fix issues automatically, often before you notice anything went wrong." },
+  { icon: Zap, title: "Zero disruption", body: "Works around your existing operations. No migration. No retraining. No downtime." },
+];
+const faqs = [
+  ["What kind of businesses do you work with?", "Small and mid-sized businesses in any industry. If your team retypes, chases or compiles something by hand every week, it's a good candidate for an agent."],
+  ["Do we need to change our software?", "No. Agents work with the tools you already use, including Tally, Zoho Books, Excel, Gmail and WhatsApp. No migration and no retraining."],
+  ["Do we need technical staff to run it?", "No. We build, run and maintain the agents for you. Your team just sees the work getting done."],
+  ["Where is our data stored, and is it safe?", "Your data is stored on a private server dedicated to your business, in India. The server has no open ports, data is deleted once it has been processed, and backups are encrypted."],
+  ["How quickly can we get started?", "Your private server is ready within 48 hours of sign-off, and your first automations go live within 3 weeks."],
+  ["What happens if something breaks?", "Agents are monitored around the clock. Most issues are detected and fixed automatically. Anything that needs a person comes straight to us, and you get a weekly security report on WhatsApp."],
+  ["How is a project priced?", "Every business is different, so we scope your project on a free discovery call and give you a clear quote before any work starts."],
+];
 function Home() {
-  return (
-    <Layout>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-hero">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-24 pt-20 md:grid-cols-2 md:pt-28">
-          <div className="animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/40 px-4 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-                Infrastructure for Indian Enterprises
-              </span>
-            </div>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl">
-              Your business.
-              <br />
-              <span className="text-gradient-hero">Automated by agents.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base text-subtle md:text-lg">
-              The repetitive office work your team does by hand, done automatically. Every day.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-hover"
-              >
-                Book a Free Discovery Call <ArrowRight size={16} />
-              </Link>
-              <Link
-                to="/why-choose-zetus-ai"
-                className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3.5 text-sm font-medium text-foreground transition-all hover:border-primary/60 hover:bg-card/60"
-              >
-                Why Zetus AI
-              </Link>
-            </div>
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-6">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-                Trusted for
-              </span>
-              {trustedFor.map((t) => (
-                <span key={t} className="text-sm font-medium text-foreground">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="relative mx-auto h-80 w-80 animate-fade-in md:h-[520px] md:w-[520px]">
-            <AuroraGraphic />
-            <div className="animate-float-badge absolute -bottom-2 -left-4 flex items-center gap-3 rounded-xl border border-border bg-card/80 px-4 py-3 backdrop-blur md:-left-10">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15">
-                <ShieldCheck size={18} className="text-primary" />
-              </span>
-              <span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
-                  Agent Health
-                </span>
-                <span className="block text-sm font-semibold text-foreground">
-                  Monitored &amp; Self-Healing
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Problem */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-4xl px-5 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            Sound familiar?
-          </h2>
-          <ul className="mt-10 space-y-4">
-            {problems.map((p) => (
-              <li
-                key={p}
-                className="flex items-center gap-4 rounded-lg border border-border bg-card/40 px-5 py-4 text-base text-foreground"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 text-xl font-semibold text-primary md:text-2xl">
-            This is what Zetus AI eliminates.
-          </p>
-        </div>
-      </section>
-
-      {/* In practice */}
-      <section className="border-t border-border bg-card/30">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            What this looks like in practice
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-subtle">
-            An agent is a small piece of software that does one job start to finish — reads the document, checks it against your records, enters it, and tells you when something looks wrong.
-          </p>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                label: "A transport company",
-                body: "A driver photographs a delivery receipt and sends it on WhatsApp. Within a minute it is read, checked against the trip record, and entered into the accounts system. Nobody retypes it.",
-              },
-              {
-                label: "A CA firm",
-                body: "Every month, GST purchase records are matched line by line against the books. Only the mismatches reach the accountant's desk.",
-              },
-              {
-                label: "Any business",
-                body: "The morning report your team spends two hours building is on your phone at 8am, already done.",
-              },
-            ].map((c) => (
-              <div
-                key={c.label}
-                className="rounded-xl border border-border bg-card p-7 transition-all hover:border-primary/60"
-              >
-                <h3 className="text-lg font-semibold text-foreground">
-                  {c.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-subtle">
-                  {c.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What we do */}
-      <section className="border-t border-border bg-card/30">
-        <div className="mx-auto max-w-5xl px-5 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            How we work
-          </h2>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {[
-              { n: "01", t: "Understand", d: "We map your operations and identify every manual task costing you time." },
-              { n: "02", t: "Deploy", d: "We build intelligent AI agents on your own private server — secured and monitored." },
-              { n: "03", t: "Evolve", d: "Your agents improve continuously — your business runs even when you don't." },
-            ].map((s) => (
-              <div
-                key={s.n}
-                className="rounded-xl border border-border bg-card p-8 md:p-10"
-              >
-                <div className="text-base font-mono text-primary">{s.n}</div>
-                <div className="mt-4 text-2xl font-semibold text-foreground md:text-3xl">
-                  {s.t}
-                </div>
-                <p className="mt-3 text-base leading-relaxed text-subtle md:text-lg">{s.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 max-w-2xl space-y-4 text-base text-subtle">
-            <p>You wake up informed.</p>
-            <p>Your team focuses on what matters.</p>
-            <p>Your business runs — even when you don't.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            How are we different
-          </h2>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {cards.map(({ icon: Icon, title, body }) => (
-              <div
-                key={title}
-                className="group rounded-xl border border-border bg-card p-7 transition-all hover:border-primary/60"
-              >
-                <Icon className="text-primary" size={22} />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-subtle">{body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      {/* Final CTA */}
-      <section className="border-t border-border bg-hero">
-        <div className="mx-auto max-w-3xl px-5 py-24 text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-5xl">
-            Ready to see what's possible?
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base text-subtle md:text-lg">
-            Every business is different. Your automation should be too.
-          </p>
-          <div className="mt-9 flex flex-col items-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary-hover"
-            >
-              Book a Free Discovery Call <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-    </Layout>
-  );
+  return <Layout><div className="homepage">
+    <section className="hero"><div className="home-wrap"><div>
+      <Eyebrow>AI automation for Indian businesses</Eyebrow>
+      <h1>Your business.<br/><em>Automated by agents.</em></h1>
+      <p className="lede">The repetitive office work your team does by hand (reading documents, entering data, chasing follow-ups, building reports) done automatically. Every day.</p>
+      <div className="ctas"><CallButton/><Button asChild variant="outline" className="site-btn site-btn-ghost"><Link to="/" hash="how">See how it works</Link></Button></div>
+      <div className="trust"><span className="eyebrow">Works with</span>{['Tally','Zoho Books','Excel','Gmail','WhatsApp'].map((tool,i) => <span className="contents" key={tool}>{i > 0 && <span className="dot"/>}<span>{tool}</span></span>)}<span className="dot"/><span className="more-tools">+ more</span></div>
+    </div><ToolsFlow/></div></section>
+    <section className="stats"><div className="home-wrap grid">
+      <div className="stat"><div className="num">{DELIVERY.serverReadyHours}<sup>hrs</sup></div><b>Your private server, ready</b><p>Set up, secured and monitored, from sign-off.</p></div>
+      <div className="stat"><div className="num">{DELIVERY.firstAutomationWeeks}<sup>weeks</sup></div><b>To your first automations</b><p>Built around your process and tested before they go live.</p></div>
+      <div className="stat"><div className="num">24/7</div><b>Monitored around the clock</b><p>Problems are caught early, not when a customer complains.</p></div>
+      <div className="stat"><div className="num">India</div><b>Where your data is stored</b><p>On a server dedicated to your business, not a shared cloud.</p></div>
+    </div></section>
+    <section className="sec"><div className="home-wrap"><SectionHead index="01" label="The problem" title="Sound familiar?">Most businesses don't have a people problem. They're losing hours every day to work a machine should be doing.</SectionHead>
+      <ul className="problems">{['Reports compiled manually every morning','Problems discovered after they become crises',"Decisions made on yesterday's data",'Follow-ups missed, leads going cold','Manual work stopping you from scaling'].map((p,i) => <li key={p}><span className="n">0{i+1}</span>{p}</li>)}</ul><p className="kicker">This is what Zetus AI eliminates.</p>
+    </div></section>
+    <section className="sec bg-soft" id="automate"><div className="home-wrap"><SectionHead index="02" label="What we automate" title="The work your team does by hand. Handled.">Each agent does one job from start to finish. These are the places most businesses start.</SectionHead>
+      {capabilities.map((c,i) => <details className="cap" open={i === 0} key={c.title}><summary><span className="n">0{i+1}</span><h3>{c.title}</h3><span className="chips">{c.chips.map(chip => <span className="chip" key={chip}>{chip}</span>)}</span><span className="plus"><Plus size={16}/></span></summary><div className="body">{c.body}</div></details>)}
+    </div></section>
+    <section className="sec"><div className="home-wrap"><SectionHead index="03" label="Examples" title="What an agent could do for you.">An agent is a small piece of software that does one job start to finish. Here are four examples of the kind of work agents take over. Yours would be built around your own process.</SectionHead>
+      <div className="feature"><div className="flow"><FreightBillExample/></div><div className="txt"><div><span className="tag">Example · Transport &amp; logistics</span><h3>Delivery paperwork that enters itself</h3></div><div><p>A driver photographs a freight bill and sends it on WhatsApp. The agent reads it, checks it against the trip record and enters it into the accounts system. If something doesn't match, like an amount that differs from the trip record, it's flagged for your team instead of guessed.</p><p className="outcome">✓ No retyping · ✓ Errors caught before they reach the books</p></div></div></div>
+      <div className="pair"><div className="mini"><div className="viz"><GstMatchExample/></div><div className="body"><span className="tag">Example · Accounting &amp; CA firms</span><h3>GST matching, line by line</h3><p>Each month, an agent matches GST purchase records against the books. Instead of checking every line, the accountant reviews only the mismatches.</p><p className="outcome">✓ Only the exceptions need a person</p></div></div>
+      <div className="mini"><div className="viz"><MorningReportExample/></div><div className="body"><span className="tag">Example · Any business</span><h3>The morning report, already done</h3><p>The daily report your team builds by hand from Tally, Excel sheets and emails arrives on your phone every morning, ready before you are.</p><p className="outcome">✓ Decisions made on today's numbers</p></div></div></div>
+      <div className="feature lead-card"><div className="flow"><LeadFollowUpExample/></div><div className="txt"><div><span className="tag">Example · Sales &amp; enquiries</span><h3>No enquiry left waiting</h3></div><div><p>When an enquiry comes in from your website, email or WhatsApp, the agent replies straight away, logs it in your CRM and follows up on schedule. As soon as the customer responds, your sales team takes over.</p><p className="outcome">✓ Every lead gets a reply · ✓ Your team talks only to interested buyers</p></div></div></div>
+    </div></section>
+    <section className="sec bg-soft" id="how"><div className="home-wrap"><SectionHead index="04" label="How it works" title="Live in weeks, not months.">A clear path from the first conversation to agents doing your work every day, and getting better at it.</SectionHead>
+      <div className="steps">{steps.map((s,i) => <div className="stepc" key={s.title}><span className="n">0{i+1}</span><h3>{s.title}</h3><div className="when">{s.when}</div><p>{s.body}</p><ul>{s.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}</div>
+    </div></section>
+    <section className="sec" id="why"><div className="home-wrap"><SectionHead index="05" label="Why Zetus" title="How we're different.">Automation is only useful if you can trust it. Everything we build starts there.</SectionHead>
+      <div className="why">{reasons.map(({icon:Icon,title,body}) => <div className="whyc" key={title}><span className="ic"><Icon size={22}/></span><h3>{title}</h3><p>{body}</p></div>)}</div><p className="mt-7"><Link to="/why-choose-zetus-ai" className="font-semibold text-primary">See everything that makes Zetus different →</Link></p>
+    </div></section>
+    <section className="sec bg-soft"><div className="home-wrap faq-grid"><div><Eyebrow index="06">FAQ</Eyebrow><h2>Questions we hear often.</h2><p className="lede mt-[18px]">Something else on your mind? <Link to="/contact" className="font-medium text-primary">Ask us directly →</Link></p></div><div>{faqs.map(([question,answer],i) => <details className="faq" open={i === 0} key={question}><summary>{question}<span className="plus"><Plus size={16}/></span></summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="cta"><div className="home-wrap"><h2>Ready to see what's possible?</h2><p>Every business is different. Your automation should be too.</p><CallButton/></div></section>
+  </div></Layout>;
 }
